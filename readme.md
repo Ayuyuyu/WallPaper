@@ -1,15 +1,18 @@
 # FFPlayerMon
 
 轻量级 Windows 桌面视频壁纸，将本地视频文件渲染为桌面壁纸
+Relase版本大小：<100KB
 
 ## 功能
 
 - 支持 Windows Media Foundation 原生支持的所有格式（H.264、H.265、VP9、AV1 等）
+- 支持 GIF 动画播放（GDI+ 解码，自动循环，逐帧延迟还原）
 - 单实例运行，重复启动自动激活已有窗口
 
 ## 技术栈
 
 - **Media Foundation** — 视频解码（Windows 内置，无需外部 DLL）
+- **GDI+** — GIF 动画解码
 - **Direct3D 9** — GPU 渲染
 - **Win32 API** — 界面与桌面窗口管理
 

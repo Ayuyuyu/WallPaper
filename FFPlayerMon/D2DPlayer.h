@@ -18,6 +18,8 @@
 #include <mfreadwrite.h>
 #include <windows.h>
 
+#include <gdiplus.h>
+
 class D3D9Display;
 
 #ifdef _DEBUG
@@ -59,6 +61,7 @@ private:
   struct FrameData {
     const uint8_t* data = nullptr;
     UINT32 stride = 0;
+    LONGLONG timestamp = -1; // PTS（100ns 单位，-1 表示无）
     bool valid = false;
     bool eof = false;
   };
@@ -68,10 +71,15 @@ private:
   FrameData readFrameData();
   void releaseFrame();
 
+  // GIF 播放（GDI+ 解码，独立路径）
+  static bool isGifFile(const std::wstring& path);
+  void playGif(HWND render_hwnd);
+
   // Media Foundation 资源
   IMFSourceReader* reader_ = nullptr;
   IMFMediaBuffer* cur_buffer_ = nullptr; // 当前锁定的缓冲区
   IMFSample* cur_sample_ = nullptr;      // 当前样本
+  LONGLONG prev_timestamp_ = -1;         // 上一帧 PTS（用于动态帧率）
 
   // 视频参数
   int width_ = 0;
@@ -84,4 +92,6 @@ private:
   std::vector<uint8_t> bgra_buffer_; // 软件转换缓冲区
   std::atomic<bool> quit_{false};    // 停止信号
   HWND render_hwnd_ = nullptr;       // 渲染窗口句柄（主线程负责销毁）
+  ULONG_PTR gdiplus_token_ = 0;      // GDI+ 初始化 token
+  std::wstring file_path_;           // 源文件路径（GIF 播放用）
 };

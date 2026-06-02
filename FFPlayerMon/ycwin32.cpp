@@ -247,7 +247,8 @@ String ctDialog::chooseFile() {
   OPENFILENAME opfn;
   ZeroMemory(&opfn, sizeof(OPENFILENAME));
   opfn.lStructSize = sizeof(OPENFILENAME);    // 指定这个结构的大小
-  opfn.lpstrFilter = TEXT("所有文件\0*.*\0"); // 指向一对以空字符结束的过滤字符串的一个缓冲。
+  opfn.lpstrFilter =
+      TEXT("Video & GIF\0*.mp4;*.avi;*.mkv;*.mov;*.wmv;*.flv;*.webm;*.gif\0All files\0*.*\0");
   // 缓冲中的最后一个字符串必须以两个 NULL字符结束。
   opfn.nFilterIndex = 1;             // 指定在文件类型控件中当前选择的过滤器的索引
   opfn.lpstrFile = file_name;        // 指向包含初始化文件名编辑控件使用的文件名的缓冲
